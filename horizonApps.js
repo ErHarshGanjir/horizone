@@ -332,7 +332,7 @@ const horizonApps = [
             "Expected lunch on the year 2112",
 
         enabled:
-            0,
+            1,
 
         hoverText:
             "wwe",
@@ -341,11 +341,7 @@ const horizonApps = [
             "normal",
 
         password:
-                        [
-                "pass1",
-                "pass2",
-                "pass3"
-            ]
+                        [            ]
     }
 
 
