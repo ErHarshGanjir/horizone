@@ -26,8 +26,129 @@
 
 <style>
 
+/* =========================================================
+   HORIZON CORE
+   ========================================================= */
 
-    /* =========================================================
+:root {
+
+    --bg:#080b12;
+    --bg-secondary:#0d111a;
+
+    --card:rgba(18,23,34,.82);
+    --card-hover:rgba(27,34,49,.96);
+
+    --border:rgba(255,255,255,.08);
+    --border-hover:rgba(255,255,255,.17);
+
+    --text:#f4f7fb;
+    --muted:#8c96a8;
+
+    --accent:#3498db;
+    --accent-light:#8fcfff;
+    --accent-soft:rgba(52,152,219,.14);
+
+    --success:#42d17d;
+    --danger:#ff5f6d;
+    --warning:#f5b642;
+
+    --input-bg:rgba(255,255,255,.045);
+
+    --radius:24px;
+}
+
+
+/* =========================================================
+   LIGHT
+   ========================================================= */
+
+body.light-theme {
+
+    --bg:#f4f7fb;
+    --bg-secondary:#ffffff;
+
+    --card:rgba(255,255,255,.92);
+    --card-hover:#ffffff;
+
+    --border:rgba(15,23,42,.09);
+    --border-hover:rgba(15,23,42,.17);
+
+    --text:#101827;
+    --muted:#667085;
+
+    --input-bg:rgba(15,23,42,.045);
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+
+    min-height:100vh;
+
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color:var(--text);
+
+    background:
+
+        radial-gradient(
+            circle at 8% 0%,
+            rgba(52,152,219,.10),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 92% 8%,
+            rgba(113,76,255,.08),
+            transparent 30%
+        ),
+
+        var(--bg);
+
+    overflow-x:hidden;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family:inherit;
+}
+
+button {
+    -webkit-tap-highlight-color:transparent;
+}
+
+body.modal-open {
+    overflow:hidden;
+}
+
+
+/* =========================================================
    LOGIN GATE & LOGOUT MODULE
    ========================================================= */
 
@@ -207,127 +328,6 @@ body.auth-locked #settingsButton {
 
 .settings-logout:hover {
     background:rgba(255,95,109,.18);
-}
-
-/* =========================================================
-   HORIZON CORE
-   ========================================================= */
-
-:root {
-
-    --bg:#080b12;
-    --bg-secondary:#0d111a;
-
-    --card:rgba(18,23,34,.82);
-    --card-hover:rgba(27,34,49,.96);
-
-    --border:rgba(255,255,255,.08);
-    --border-hover:rgba(255,255,255,.17);
-
-    --text:#f4f7fb;
-    --muted:#8c96a8;
-
-    --accent:#3498db;
-    --accent-light:#8fcfff;
-    --accent-soft:rgba(52,152,219,.14);
-
-    --success:#42d17d;
-    --danger:#ff5f6d;
-    --warning:#f5b642;
-
-    --input-bg:rgba(255,255,255,.045);
-
-    --radius:24px;
-}
-
-
-/* =========================================================
-   LIGHT
-   ========================================================= */
-
-body.light-theme {
-
-    --bg:#f4f7fb;
-    --bg-secondary:#ffffff;
-
-    --card:rgba(255,255,255,.92);
-    --card-hover:#ffffff;
-
-    --border:rgba(15,23,42,.09);
-    --border-hover:rgba(15,23,42,.17);
-
-    --text:#101827;
-    --muted:#667085;
-
-    --input-bg:rgba(15,23,42,.045);
-}
-
-
-/* =========================================================
-   RESET
-   ========================================================= */
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-html {
-    scroll-behavior:smooth;
-}
-
-body {
-
-    min-height:100vh;
-
-    font-family:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-    color:var(--text);
-
-    background:
-
-        radial-gradient(
-            circle at 8% 0%,
-            rgba(52,152,219,.10),
-            transparent 30%
-        ),
-
-        radial-gradient(
-            circle at 92% 8%,
-            rgba(113,76,255,.08),
-            transparent 30%
-        ),
-
-        var(--bg);
-
-    overflow-x:hidden;
-
-    transition:
-        background .3s ease,
-        color .3s ease;
-}
-
-button,
-input,
-textarea,
-select {
-    font-family:inherit;
-}
-
-button {
-    -webkit-tap-highlight-color:transparent;
-}
-
-body.modal-open {
-    overflow:hidden;
 }
 
 
@@ -3020,7 +3020,76 @@ body.modal-open {
 </head>
 
 
-<body>
+<body class="auth-locked">
+
+
+<!-- =========================================================
+     HORIZON OTP LOGIN GATE
+     ========================================================= -->
+
+<div id="loginOverlay" class="active">
+    <div class="login-box">
+        <img
+            class="login-logo"
+            src="https://i.ibb.co/kgzJb34B/horizon-logo.png"
+            alt="Horizon"
+        >
+
+        <div class="login-title">
+            Horizon Login
+        </div>
+
+        <div class="login-subtitle">
+            Verify your identity via email OTP to unlock your workspace.
+        </div>
+
+        <div class="login-email-badge">
+            ✉ rakhechamedical@gmail.com
+        </div>
+
+        <!-- STEP 1: REQUEST OTP -->
+        <div class="login-step" id="otpRequestStep">
+            <button
+                class="login-primary-btn"
+                id="sendOtpBtn"
+                onclick="sendLoginOtp()"
+            >
+                Send OTP to Email
+            </button>
+        </div>
+
+        <!-- STEP 2: VERIFY OTP -->
+        <div class="login-step hidden" id="otpVerifyStep">
+            <input
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                class="otp-input"
+                id="otpCodeInput"
+                placeholder="••••••"
+                autocomplete="one-time-code"
+            >
+
+            <button
+                class="login-primary-btn"
+                id="verifyOtpBtn"
+                onclick="verifyLoginOtp()"
+            >
+                Verify &amp; Login
+            </button>
+
+            <button
+                class="login-secondary-btn"
+                id="resendOtpBtn"
+                onclick="sendLoginOtp()"
+            >
+                Resend OTP
+            </button>
+        </div>
+
+        <div class="login-message" id="loginMessage"></div>
+    </div>
+</div>
 
 
 <!-- =========================================================
@@ -3529,6 +3598,29 @@ body.modal-open {
     id="customList"
 ></div>
 
+
+</section>
+
+
+<!-- SESSION / LOGOUT -->
+
+<section class="settings-section">
+
+<div class="settings-label">
+    Account Session
+</div>
+
+<div class="settings-description">
+    Signed in as rakhechamedical@gmail.com. Your session stays active indefinitely until you log out manually.
+</div>
+
+<button
+    class="settings-logout"
+    id="logoutHorizonBtn"
+    onclick="logoutHorizon()"
+>
+    Logout from Horizon
+</button>
 
 </section>
 
@@ -7119,10 +7211,306 @@ window
 
 
 /* =========================================================
+   HORIZON PERSISTENT OTP AUTH MODULE
+   ========================================================= */
+
+const HORIZON_AUTH_GAS_URL =
+    "https://script.google.com/macros/s/AKfycbzlFMgL2LK2TfzDJJvZQgT8V00ibm5Hh7dbyk-CrhnYMYtE0v6aNAw8bGqvPUAeIAcq/exec";
+
+const AUTH_SESSION_KEY =
+    "horizon_auth_session";
+
+const loginOverlay =
+    document.getElementById("loginOverlay");
+
+const otpRequestStep =
+    document.getElementById("otpRequestStep");
+
+const otpVerifyStep =
+    document.getElementById("otpVerifyStep");
+
+const sendOtpBtn =
+    document.getElementById("sendOtpBtn");
+
+const verifyOtpBtn =
+    document.getElementById("verifyOtpBtn");
+
+const resendOtpBtn =
+    document.getElementById("resendOtpBtn");
+
+const otpCodeInput =
+    document.getElementById("otpCodeInput");
+
+const loginMessage =
+    document.getElementById("loginMessage");
+
+let resendTimerInterval = null;
+
+
+function isHorizonAuthenticated() {
+
+    const session =
+        loadJSON(
+            AUTH_SESSION_KEY,
+            null
+        );
+
+    return Boolean(
+        session &&
+        session.authenticated === true &&
+        session.token
+    );
+
+}
+
+
+function checkHorizonAuth() {
+
+    if (isHorizonAuthenticated()) {
+
+        document.body.classList.remove("auth-locked");
+        loginOverlay.classList.remove("active");
+
+    } else {
+
+        document.body.classList.add("auth-locked");
+        loginOverlay.classList.add("active");
+
+    }
+
+}
+
+
+function setLoginMessage(text, type = "") {
+
+    loginMessage.textContent = text;
+    loginMessage.className =
+        "login-message" + (type ? " " + type : "");
+
+}
+
+
+function startResendCooldown(seconds = 30) {
+
+    clearInterval(resendTimerInterval);
+
+    let remaining = seconds;
+    resendOtpBtn.disabled = true;
+    resendOtpBtn.textContent =
+        `Resend OTP (${remaining}s)`;
+
+    resendTimerInterval = setInterval(() => {
+
+        remaining--;
+
+        if (remaining <= 0) {
+
+            clearInterval(resendTimerInterval);
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = "Resend OTP";
+
+        } else {
+
+            resendOtpBtn.textContent =
+                `Resend OTP (${remaining}s)`;
+
+        }
+
+    }, 1000);
+
+}
+
+
+async function sendLoginOtp() {
+
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.textContent = "Sending OTP...";
+    resendOtpBtn.disabled = true;
+    setLoginMessage("Requesting verification code...", "");
+
+    try {
+
+        const response = await fetch(
+            HORIZON_AUTH_GAS_URL,
+            {
+                method:"POST",
+                body:JSON.stringify({
+                    action:"sendOtp"
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Failed to send OTP."
+            );
+        }
+
+        otpRequestStep.classList.add("hidden");
+        otpVerifyStep.classList.remove("hidden");
+        otpCodeInput.value = "";
+        otpCodeInput.focus();
+
+        setLoginMessage(
+            "OTP sent to rakhechamedical@gmail.com. Check your inbox.",
+            "success"
+        );
+
+        startResendCooldown(30);
+
+    } catch (err) {
+
+        setLoginMessage(
+            err.message || "Unable to send OTP. Check Apps Script URL.",
+            "error"
+        );
+
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.textContent = "Send OTP to Email";
+        resendOtpBtn.disabled = false;
+
+    }
+
+}
+
+
+async function verifyLoginOtp() {
+
+    const otp =
+        otpCodeInput.value.trim();
+
+    if (otp.length !== 6) {
+
+        setLoginMessage(
+            "Please enter the 6-digit OTP.",
+            "error"
+        );
+        otpCodeInput.focus();
+        return;
+
+    }
+
+    verifyOtpBtn.disabled = true;
+    verifyOtpBtn.textContent = "Verifying...";
+    setLoginMessage("Validating OTP...", "");
+
+    try {
+
+        const response = await fetch(
+            HORIZON_AUTH_GAS_URL,
+            {
+                method:"POST",
+                body:JSON.stringify({
+                    action:"verifyOtp",
+                    otp:otp
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Invalid OTP."
+            );
+        }
+
+        // Infinite session until manual logout
+        saveJSON(
+            AUTH_SESSION_KEY,
+            {
+                authenticated:true,
+                email:"rakhechamedical@gmail.com",
+                token:data.token,
+                loggedInAt:new Date().toISOString()
+            }
+        );
+
+        clearInterval(resendTimerInterval);
+        checkHorizonAuth();
+        showClipboardToast("Logged in to Horizon ✓");
+
+    } catch (err) {
+
+        setLoginMessage(
+            err.message || "Verification failed.",
+            "error"
+        );
+        otpCodeInput.value = "";
+        otpCodeInput.focus();
+
+    } finally {
+
+        verifyOtpBtn.disabled = false;
+        verifyOtpBtn.textContent = "Verify & Login";
+
+    }
+
+}
+
+
+function logoutHorizon() {
+
+    if (
+        !confirm(
+            "Log out of Horizon? You will need a new email OTP to log back in."
+        )
+    ) {
+        return;
+    }
+
+    localStorage.removeItem(AUTH_SESSION_KEY);
+    clearInterval(resendTimerInterval);
+
+    if (viewer.classList.contains("active")) {
+        goBack();
+    }
+
+    closeSettings();
+
+    // Reset login UI to Step 1
+    otpVerifyStep.classList.add("hidden");
+    otpRequestStep.classList.remove("hidden");
+    sendOtpBtn.disabled = false;
+    sendOtpBtn.textContent = "Send OTP to Email";
+    otpCodeInput.value = "";
+    setLoginMessage("You have been logged out.", "");
+
+    checkHorizonAuth();
+
+}
+
+
+otpCodeInput.addEventListener("input", () => {
+
+    otpCodeInput.value =
+        otpCodeInput.value.replace(/\D/g, "");
+
+    if (otpCodeInput.value.length === 6) {
+        verifyLoginOtp();
+    }
+
+});
+
+
+otpCodeInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        verifyLoginOtp();
+    }
+
+});
+
+
+/* =========================================================
    START
    ========================================================= */
 
 applySettings();
+
+checkHorizonAuth();
 
 renderApps();
 
