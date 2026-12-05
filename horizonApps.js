@@ -341,7 +341,7 @@ const horizonApps = [
             "normal",
 
         password:
-                        [            ]
+                        [JD@12348765,741258963,harprit,harshganjir]
     }
 
 
