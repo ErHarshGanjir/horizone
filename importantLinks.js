@@ -36,7 +36,14 @@ const importantLinks = [
 
         url:
             "https://rakhechamedical.in/chequebook/"
-    }      
+    },
+            {
+        name:
+            "RMS bank ",
+
+        url:
+            "https://rakhechamedical.in/bank/"
+    }   
 
 
 
