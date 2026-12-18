@@ -332,16 +332,42 @@ const horizonApps = [
             "This is a web for creating a box list and creating a counter for receiving.",
 
         enabled:
-            1,
+            1,    
 
         hoverText:
             "wwe",
 
         size:
-            "normal",
+            "wide",
 
         password:
                         []
+    },
+
+        {
+        name:
+            "allSett",
+
+        iframeLink:
+            "https://script.google.com/macros/s/AKfycbwvYGhU2IaLTIWJqBGQ60YTajWuc7COpt1jNsfYhWcY4M2CZHZB8ig5xPgaiRvitq7m/exec",
+
+        logo:
+            "https://i.ibb.co/YFtWr0xp/allsett.jpg",
+
+        description:
+            "AllSett web application was created to share outstanding statements with parties to promote better accountability and simplify access with remote access.",
+
+        enabled:
+            0,
+
+        hoverText:
+            "AllSett web application for outstanding ",
+
+        size:
+            "tall",
+
+        password:
+                        [            ]
     }
 
 
