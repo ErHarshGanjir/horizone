@@ -358,7 +358,7 @@ const horizonApps = [
             "AllSett web application was created to share outstanding statements with parties to promote better accountability and simplify access with remote access.",
 
         enabled:
-            0,
+            1,
 
         hoverText:
             "AllSett web application for outstanding ",
